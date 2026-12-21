@@ -51,3 +51,33 @@ Related engineering tools in my practice: PVsyst · HOMER · MATLAB/Simulink · 
 ---
 
 *This thesis began my research direction in renewable-energy systems, which continues today in AI fault detection and smart-energy research.*
+
+---
+
+## 💻 Code in this repository
+
+Runnable sizing/simulation calculator companion to the thesis:
+
+- `src/pv_ev/model.py` — clear-sky irradiance model, PV + battery sizing, day simulation with battery SOC, capex / LCOE / payback
+- `src/pv_ev/cli.py` — JSON-config driven CLI; example in `examples/dhaka_station.json`
+
+```bash
+pip install -r requirements.txt
+python examples/run_demo.py
+python -m pytest tests/ -q
+```
+
+### Example results (120 kWh/day EV demand, 4.6 peak sun hours)
+
+![Results](results/results.png)
+
+| Quantity | Value |
+|---|---|
+| Installed PV | 31.9 kWp (58 × 550 Wp) |
+| Battery | 70.6 kWh |
+| Daily yield | 120.3 kWh |
+| Capex | $30,934 |
+| LCOE | $0.075/kWh |
+| Simple payback | 7.1 years |
+
+Illustrative configurable inputs — see `results/metrics.json` for the full run. MIT licensed.
